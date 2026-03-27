@@ -73,6 +73,12 @@ class _HomeScreenState extends State<HomeScreen> {
           );
         },
       ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => setState(() {
+          movies = ApiService().fetchMovies();
+        }),
+        child: Icon(Icons.refresh),
+      ),
     );
   }
 }

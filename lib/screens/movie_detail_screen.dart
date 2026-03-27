@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kayelahoutou_zabdiel_movie_explorer/constants/url_constants.dart';
 import '../models/movie.dart';
 
 class MovieDetailScreen extends StatelessWidget {
@@ -8,8 +9,7 @@ class MovieDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final baseUrl = "https://image.tmdb.org/t/p/w500";
-    final imageUrl = "$baseUrl${movie.posterPath}";
+    final imageUrl = "${UrlConstants.baseUrlPost}${movie.posterPath}";
 
     return Scaffold(
       appBar: AppBar(title: Text(movie.title)),
@@ -27,11 +27,33 @@ class MovieDetailScreen extends StatelessWidget {
                     style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 10),
-                  Text("Score : ${movie.voteAverage}"),
+                  Row(
+                    children: [
+                      Text(
+                        "Score : ",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Text(
+                        "${movie.voteAverage}",
+                        style: TextStyle(color: Colors.red),
+                      ),
+                    ],
+                  ),
                   SizedBox(height: 10),
-                  Text("Sortie : ${movie.releaseDate}"),
+                  Row(
+                    children: [
+                      Text(
+                        "Sortie : ",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Text(movie.releaseDate),
+                    ],
+                  ),
                   SizedBox(height: 10),
-                  Text(movie.overview),
+                  Text(
+                    movie.overview,
+                    style: TextStyle(fontStyle: FontStyle.italic),
+                  ),
                 ],
               ),
             ),
