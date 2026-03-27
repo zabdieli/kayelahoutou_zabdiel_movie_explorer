@@ -16,7 +16,7 @@ class MovieCard extends StatelessWidget {
     return Card(
       margin: EdgeInsets.all(8),
       child: ListTile(
-        leading: Image.network(imageUrl, width: 50 /*fit: BoxFit.cover*/),
+        leading: Image.network(imageUrl, width: 50, fit: BoxFit.cover),
         title: Text(movie.title),
         subtitle: Text("${movie.voteAverage}"),
         onTap: onTap,
